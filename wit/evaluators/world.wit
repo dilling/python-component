@@ -1,0 +1,5 @@
+package local:evaluators@0.1.0;
+
+world evaluators {
+  import wasi:http/client@0.3.0-rc-2026-02-09;
+}
