@@ -11,7 +11,7 @@ from generated.evaluators.evaluation_metrics.imports.wasi_http_types import (
 )
 
 
-class Evaluators(evaluation_metrics.EvaluationMetrics):
+class EvaluationMetrics(evaluation_metrics.EvaluationMetrics):
     def accuracy(self, input: evaluation_metrics.EvaluationInput) -> float:
         return 1
 
@@ -29,7 +29,7 @@ async def main() -> None:
     response = await client.send(request)
     print(response)
 
-    evaluators = Evaluators()
+    evaluators = EvaluationMetrics()
     metric = evaluators.accuracy(
         evaluation_metrics.EvaluationInput(
             input="question",

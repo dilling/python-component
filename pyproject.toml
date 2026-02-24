@@ -8,7 +8,21 @@ dependencies = [
     "componentize-py>=0.21.0",
 ]
 
+[project.scripts]
+generate-bindings = "build_scripts:generate_bindings"
+componentize-evaluators = "build_scripts:componentize_evaluators"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
 [dependency-groups]
 dev = [
     "pyright>=1.1.408",
 ]
+
+[tool.uv]
+package = true
+
+[tool.setuptools]
+py-modules = ["build_scripts"]
