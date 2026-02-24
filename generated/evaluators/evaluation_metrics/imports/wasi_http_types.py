@@ -409,7 +409,7 @@ class Fields:
         An error result will be returned if any header or value was
         syntactically invalid, or if a header was forbidden.
         
-        Raises: `http_client.types.Err(http_client.imports.wasi_http_types.HeaderError)`
+        Raises: `evaluation_metrics.types.Err(evaluation_metrics.imports.wasi_http_types.HeaderError)`
         """
         raise NotImplementedError
     def get(self, name: str) -> List[bytes]:
@@ -433,7 +433,7 @@ class Fields:
         
         Fails with `header-error.immutable` if the `fields` are immutable.
         
-        Raises: `http_client.types.Err(http_client.imports.wasi_http_types.HeaderError)`
+        Raises: `evaluation_metrics.types.Err(evaluation_metrics.imports.wasi_http_types.HeaderError)`
         """
         raise NotImplementedError
     def delete(self, name: str) -> None:
@@ -443,7 +443,7 @@ class Fields:
         
         Fails with `header-error.immutable` if the `fields` are immutable.
         
-        Raises: `http_client.types.Err(http_client.imports.wasi_http_types.HeaderError)`
+        Raises: `evaluation_metrics.types.Err(evaluation_metrics.imports.wasi_http_types.HeaderError)`
         """
         raise NotImplementedError
     def get_and_delete(self, name: str) -> List[bytes]:
@@ -455,7 +455,7 @@ class Fields:
         
         Fails with `header-error.immutable` if the `fields` are immutable.
         
-        Raises: `http_client.types.Err(http_client.imports.wasi_http_types.HeaderError)`
+        Raises: `evaluation_metrics.types.Err(evaluation_metrics.imports.wasi_http_types.HeaderError)`
         """
         raise NotImplementedError
     def append(self, name: str, value: bytes) -> None:
@@ -465,7 +465,7 @@ class Fields:
         
         Fails with `header-error.immutable` if the `fields` are immutable.
         
-        Raises: `http_client.types.Err(http_client.imports.wasi_http_types.HeaderError)`
+        Raises: `evaluation_metrics.types.Err(evaluation_metrics.imports.wasi_http_types.HeaderError)`
         """
         raise NotImplementedError
     def copy_all(self) -> List[Tuple[str, bytes]]:
@@ -526,7 +526,7 @@ class RequestOptions:
         return value indicates that this timeout is not supported or that this
         handle is immutable.
         
-        Raises: `http_client.types.Err(http_client.imports.wasi_http_types.RequestOptionsError)`
+        Raises: `evaluation_metrics.types.Err(evaluation_metrics.imports.wasi_http_types.RequestOptionsError)`
         """
         raise NotImplementedError
     def get_first_byte_timeout(self) -> Optional[int]:
@@ -540,7 +540,7 @@ class RequestOptions:
         error return value indicates that this timeout is not supported or that
         this handle is immutable.
         
-        Raises: `http_client.types.Err(http_client.imports.wasi_http_types.RequestOptionsError)`
+        Raises: `evaluation_metrics.types.Err(evaluation_metrics.imports.wasi_http_types.RequestOptionsError)`
         """
         raise NotImplementedError
     def get_between_bytes_timeout(self) -> Optional[int]:
@@ -555,7 +555,7 @@ class RequestOptions:
         body stream. An error return value indicates that this timeout is not
         supported or that this handle is immutable.
         
-        Raises: `http_client.types.Err(http_client.imports.wasi_http_types.RequestOptionsError)`
+        Raises: `evaluation_metrics.types.Err(evaluation_metrics.imports.wasi_http_types.RequestOptionsError)`
         """
         raise NotImplementedError
     def clone(self) -> Self:
@@ -616,7 +616,7 @@ class Request:
         Set the Method for the Request. Fails if the string present in a
         `method.other` argument is not a syntactically valid method.
         
-        Raises: `http_client.types.Err(None)`
+        Raises: `evaluation_metrics.types.Err(None)`
         """
         raise NotImplementedError
     def get_path_with_query(self) -> Optional[str]:
@@ -631,7 +631,7 @@ class Request:
         `none`, this represents an empty Path and empty Query. Fails is the
         string given is not a syntactically valid path and query uri component.
         
-        Raises: `http_client.types.Err(None)`
+        Raises: `evaluation_metrics.types.Err(None)`
         """
         raise NotImplementedError
     def get_scheme(self) -> Optional[Scheme]:
@@ -646,7 +646,7 @@ class Request:
         implementation may choose an appropriate default scheme. Fails if the
         string given is not a syntactically valid uri scheme.
         
-        Raises: `http_client.types.Err(None)`
+        Raises: `evaluation_metrics.types.Err(None)`
         """
         raise NotImplementedError
     def get_authority(self) -> Optional[str]:
@@ -663,7 +663,7 @@ class Request:
         HTTPS schemes always require an authority. Fails if the string given is
         not a syntactically valid URI authority.
         
-        Raises: `http_client.types.Err(None)`
+        Raises: `evaluation_metrics.types.Err(None)`
         """
         raise NotImplementedError
     def get_options(self) -> Optional[RequestOptions]:
@@ -747,7 +747,7 @@ class Response:
         Set the HTTP Status Code for the Response. Fails if the status-code
         given is not a valid http status code.
         
-        Raises: `http_client.types.Err(None)`
+        Raises: `evaluation_metrics.types.Err(None)`
         """
         raise NotImplementedError
     def get_headers(self) -> Fields:

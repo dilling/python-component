@@ -22,6 +22,16 @@ def result_option_wasi_http_types_fields_wasi_http_types_error_code_future(defau
 def result_unit_wasi_http_types_error_code_future(default: Callable[[], Result[None, wasi_http_types.ErrorCode]]) -> tuple[FutureWriter[Result[None, wasi_http_types.ErrorCode]], FutureReader[Result[None, wasi_http_types.ErrorCode]]]:
     raise NotImplementedError
 
+@dataclass
+class EvaluationInput:
+    input: str
+    output: str
+    expected_output: Optional[str]
 
-class HttpClient(Protocol):
-    pass
+
+class EvaluationMetrics(Protocol):
+
+    @abstractmethod
+    def accuracy(self, input: EvaluationInput) -> float:
+        raise NotImplementedError
+

@@ -31,6 +31,6 @@ async def send(request: wasi_http_types.Request) -> wasi_http_types.Response:
     This function may be used to either send an outgoing request over the
     network or to forward it to another component.
     
-    Raises: `http_client.types.Err(http_client.imports.wasi_http_types.ErrorCode)`
+    Raises: `evaluation_metrics.types.Err(evaluation_metrics.imports.wasi_http_types.ErrorCode)`
     """
     raise NotImplementedError

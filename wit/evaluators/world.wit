@@ -2,4 +2,14 @@ package local:evaluators@0.1.0;
 
 world evaluators {
   import wasi:http/client@0.3.0-rc-2026-02-09;
+
+  record evaluation-input {
+    input: string,
+    output: string,
+    expected-output: option<string>,
+  }
+
+  type metric = f64;
+
+  export accuracy: func(input: evaluation-input) -> metric;
 }
